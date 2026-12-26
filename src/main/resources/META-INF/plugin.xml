@@ -1,0 +1,86 @@
+<idea-plugin>
+    <id>com.tryouraitools.ccpa-admt-ai-privacy-manifest-auditor</id>
+    <name>CCPA ADMT 2027, Sec-GPC &amp; iOS Privacy Auditor</name>
+    <version>1.0.0</version>
+    <vendor email="support@tryouraitools.com" url="https://tryouraitools.com/tools/ca-admt-gpc-notice-grader/?utm_source=jetbrains&amp;utm_medium=marketplace&amp;utm_campaign=exp018_admt_privacy_jb">Flying Hippo Tech</vendor>
+
+    <description><![CDATA[
+        <p><b>Protect web and mobile codebases ahead of January 1, 2027 California CCPA ADMT enforcement</b> ($2,849-$8,547/violation), verify live <b>Sec-GPC / Global Privacy Control</b> signals, and audit <b>Apple App Store PrivacyInfo.xcprivacy</b> Required Reason APIs directly in JetBrains IDEs.</p>
+        <p><b>Company card friendly:</b> Instant PDF/VAT receipt via Creem for 60-second expense reimbursement.</p>
+
+        <h3>Free Local Zero-Upload Scanner &amp; Generators ($0)</h3>
+        <ul>
+            <li><b>CCPA ADMT 2027 Pre-Use Notice &amp; Opt-Out Rules</b>: checks automated decision-making codebases for missing disclosure hooks and opt-out workflows.</li>
+            <li><b>Sec-GPC &amp; gpc.json Readiness</b>: verifies Global Privacy Control signal honoring before firing ad/analytics trackers, plus 1-click <code>.well-known/gpc.json</code> generator.</li>
+            <li><b>iOS PrivacyInfo.xcprivacy Manifest Audit</b>: flags Apple Required Reason API usage (<code>UserDefaults</code>, file timestamps, boot time, disk space) missing manifest declarations, plus 1-click starter generator.</li>
+        </ul>
+
+        <h3>Optional Live Sec-GPC Verification &amp; Legal Ops Kit (Creem)</h3>
+        <ul>
+            <li><b>Free Sandbox</b>: 3 free daily live <code>Sec-GPC</code> URL checks (<code>einvoice-api.tryouraitools.com/v1/validate/sec-gpc</code>).</li>
+            <li><b>30-Day Starter Pass ($9 one-time for 30 days, no auto-renew)</b>: 1,000 live <code>Sec-GPC</code> checks + SARIF 2.1.0 &amp; Markdown legal ops audit export.</li>
+            <li><b>CCPA ADMT Notice Kit</b>: ready-to-publish 2027 CA Pre-Use Notice, Opt-Out Modal &amp; Risk Assessment Workbook.</li>
+            <li><b>Pro CI ($49/mo)</b> &amp; <b>2027 Starter Pack ($9)</b>: automated CI gating and templates.</li>
+        </ul>
+
+        <p><a href="https://www.creem.io/product/prod_2yrRHr0OZdowtBmDmryynL">Get $9 Starter Pass (30d)</a> |
+           <a href="https://www.creem.io/product/prod_2aFwfluO92dDHwNnLTdLkC">ADMT Legal Ops Kit</a> |
+           <a href="https://www.creem.io/product/prod_7O6FEwgIIW0GwdAYcWuif2">Pro CI ($49/mo)</a> |
+           <a href="https://www.creem.io/product/prod_4PLpRylHKkJvatLkeJQiUX">Starter Pack ($9)</a></p>
+        <p><a href="https://tryouraitools.com/privacy">Privacy Policy</a></p>
+    ]]></description>
+
+    <change-notes><![CDATA[
+        <ul>
+            <li>Initial JetBrains Marketplace release matching Open VSX v1.0.1 ruleset ahead of Jan 1, 2027 California CCPA ADMT enforcement.</li>
+            <li>Combined CCPA ADMT 2027, Sec-GPC, and iOS PrivacyInfo.xcprivacy static compliance auditing with starter generators and SARIF 2.1.0 export.</li>
+            <li>Optional live URL Sec-GPC check (3 free/day) with <code>ch_...</code> activation and <code>PasswordSafe</code> key storage.</li>
+        </ul>
+    ]]></change-notes>
+
+    <depends>com.intellij.modules.platform</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <toolWindow id="ADMT &amp; Privacy Guard"
+                    anchor="right"
+                    factoryClass="com.tryouraitools.admtprivacy.AdmtToolWindowFactory"/>
+        <notificationGroup id="ADMT &amp; Privacy Guard" displayType="BALLOON"/>
+    </extensions>
+
+    <actions>
+        <group id="com.tryouraitools.admtprivacy.ToolsGroup"
+               text="CCPA ADMT 2027, Sec-GPC &amp; iOS Privacy Auditor"
+               description="Audit CCPA ADMT 2027 notice gaps, Sec-GPC opt-outs, and iOS PrivacyInfo.xcprivacy manifests"
+               popup="true">
+            <add-to-group group-id="ToolsMenu" anchor="last"/>
+            <action id="com.tryouraitools.admtprivacy.ScanWorkspace"
+                    class="com.tryouraitools.admtprivacy.ScanWorkspaceAction"
+                    text="Scan Workspace (Free Zero-Upload)"
+                    description="Audit CCPA ADMT 2027, Sec-GPC, gpc.json, and PrivacyInfo.xcprivacy locally"/>
+            <action id="com.tryouraitools.admtprivacy.VerifyLiveGpc"
+                    class="com.tryouraitools.admtprivacy.CheckLiveGpcAction"
+                    text="Verify Live URL Sec-GPC &amp; gpc.json (3 Free/Day)"
+                    description="Opt-in live check against einvoice-api.tryouraitools.com/v1/validate/sec-gpc"/>
+            <action id="com.tryouraitools.admtprivacy.GenGpc"
+                    class="com.tryouraitools.admtprivacy.GenerateGpcAction"
+                    text="Generate .well-known/gpc.json Starter (Free)"
+                    description="Write a starter .well-known/gpc.json manifest"/>
+            <action id="com.tryouraitools.admtprivacy.GenXcprivacy"
+                    class="com.tryouraitools.admtprivacy.GenerateXcprivacyAction"
+                    text="Generate iOS PrivacyInfo.xcprivacy Starter (Free)"
+                    description="Write a starter PrivacyInfo.xcprivacy Required Reason API manifest"/>
+            <action id="com.tryouraitools.admtprivacy.ExportReport"
+                    class="com.tryouraitools.admtprivacy.ExportReportAction"
+                    text="Export SARIF 2.1.0 &amp; Audit Report"
+                    description="Write .admt-privacy-audit/report.sarif.json and audit-report.md"/>
+            <action id="com.tryouraitools.admtprivacy.SaveKey"
+                    class="com.tryouraitools.admtprivacy.SaveKeyAction"
+                    text="Activate $9 Starter Pass (ch_... or Bearer Key)"
+                    description="Activate Creem Checkout ID or store Bearer API key securely in PasswordSafe"/>
+            <action id="com.tryouraitools.admtprivacy.CopyExpenseNote"
+                    class="com.tryouraitools.admtprivacy.CopyExpenseNoteAction"
+                    text="Copy 60s Manager Expense Note (PDF/VAT Receipt)"
+                    description="Copy company-card reimbursement note with Creem PDF/VAT invoice links"/>
+        </group>
+    </actions>
+</idea-plugin>
