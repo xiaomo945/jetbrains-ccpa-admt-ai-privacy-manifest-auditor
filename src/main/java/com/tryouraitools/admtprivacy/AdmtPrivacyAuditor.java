@@ -22,7 +22,8 @@ public final class AdmtPrivacyAuditor {
     public static final String WEB_GRADER_URL = "https://tryouraitools.com/tools/ca-admt-gpc-notice-grader/?utm_source=jetbrains&utm_medium=marketplace&utm_campaign=exp018_admt_privacy_jb";
     public static final String STARTER_PASS_9_URL = "https://www.creem.io/product/prod_2yrRHr0OZdowtBmDmryynL";
     public static final String ADMT_KIT_URL = "https://www.creem.io/product/prod_2aFwfluO92dDHwNnLTdLkC";
-    public static final String PRO_49_URL = "https://www.creem.io/product/prod_7O6FEwgIIW0GwdAYcWuif2";
+    public static final String TEAM_PASS_49_URL = "https://www.creem.io/product/prod_1CENIyBiLdpYRZkObnGTce";
+    public static final String CLAIM_URL = "https://einvoice-api.tryouraitools.com/claim";
     public static final String STARTER_PACK_9_URL = "https://www.creem.io/product/prod_4PLpRylHKkJvatLkeJQiUX";
 
     public static final String MANAGER_EXPENSE_NOTE =
@@ -31,7 +32,8 @@ public final class AdmtPrivacyAuditor {
             "California CCPA ADMT rules enforce on 2027-01-01 ($2,849-$8,547/violation) alongside Apple PrivacyInfo.xcprivacy App Store checks:\n" +
             "- 30-Day Starter Pass ($9 one-time, 1,000 live Sec-GPC checks/30d, no auto-renew): " + STARTER_PASS_9_URL + "\n" +
             "- CCPA ADMT Legal Ops Kit: " + ADMT_KIT_URL + "\n" +
-            "- Pro CI ($49/mo): " + PRO_49_URL + "\n" +
+            "- 90-Day Team Pass ($49 one-time, up to 5 devs, 15,000 calls, zero auto-renew): " + TEAM_PASS_49_URL + "\n" +
+            "- Key Claim & mcp.json: " + CLAIM_URL + "\n" +
             "- 2027 Compliance Starter Pack ($9 one-time): " + STARTER_PACK_9_URL + "\n\n" +
             "Creem issues an instant PDF tax/VAT receipt at checkout for accounting.\n" +
             "Best regards,";
@@ -284,7 +286,8 @@ public final class AdmtPrivacyAuditor {
         sb.append("- **Interactive CA ADMT & GPC Notice Grader**: ").append(WEB_GRADER_URL).append("\n");
         sb.append("- **30-Day Starter Pass ($9 via Creem, no auto-renew)**: ").append(STARTER_PASS_9_URL).append("\n");
         sb.append("- **CCPA ADMT Legal Ops Kit**: ").append(ADMT_KIT_URL).append("\n");
-        sb.append("- **Pro CI ($49/mo)**: ").append(PRO_49_URL).append("\n");
+        sb.append("- **90-Day Team Pass ($49 one-time, up to 5 devs, 15,000 calls, zero auto-renew)**: ").append(TEAM_PASS_49_URL).append("\n");
+        sb.append("- **Key Claim & mcp.json**: ").append(CLAIM_URL).append("\n");
         sb.append("- **2027 Compliance Starter Pack ($9)**: ").append(STARTER_PACK_9_URL).append("\n");
         return sb.toString();
     }

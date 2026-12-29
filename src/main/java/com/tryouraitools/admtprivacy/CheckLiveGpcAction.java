@@ -36,7 +36,7 @@ public final class CheckLiveGpcAction extends AnAction implements DumbAware {
         if (project == null) return;
         String input = Messages.showInputDialog(
                 project,
-                "Enter a public HTTPS URL to audit live Sec-GPC: 1 headers & /.well-known/gpc.json (3 free/day):",
+                "Enter a public HTTPS URL to audit live Sec-GPC: 1 headers & /.well-known/gpc.json (2 free calls/day per IP):",
                 "Live Sec-GPC Verification",
                 Messages.getQuestionIcon(),
                 "https://example.com",
@@ -68,10 +68,10 @@ public final class CheckLiveGpcAction extends AnAction implements DumbAware {
                     ApplicationManager.getApplication().invokeLater(() -> {
                         if (code == 402 || code == 429) {
                             AdmtToolWindowFactory.updateResults(project,
-                                    "Free daily limit reached (3/day). Upgrade to $9 30-Day Starter Pass.",
+                                    "Free daily limit reached (2/day per IP). Upgrade to $9 30-Day Starter Pass.",
                                     body + "\n\nGet $9 Pass: " + AdmtPrivacyAuditor.STARTER_PASS_9_URL);
                             int choice = Messages.showDialog(project,
-                                    "Free daily live Sec-GPC limit reached (3/day). Unlock 1,000 checks for 30 days ($9, no auto-renew)?",
+                                    "Free daily live Sec-GPC limit reached (2/day per IP). Unlock 1,000 checks for 30 days ($9, no auto-renew)?",
                                     "Quota Reached", new String[]{"Get $9 Starter Pass", "Close"}, 0, Messages.getWarningIcon());
                             if (choice == 0) BrowserUtil.browse(AdmtPrivacyAuditor.STARTER_PASS_9_URL);
                         } else {

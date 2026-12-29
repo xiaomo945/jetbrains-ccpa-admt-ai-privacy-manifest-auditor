@@ -1,7 +1,7 @@
 <idea-plugin>
     <id>com.tryouraitools.ccpa-admt-ai-privacy-manifest-auditor</id>
     <name>CCPA ADMT 2027, Sec-GPC &amp; iOS Privacy Auditor</name>
-    <version>1.0.0</version>
+    <version>1.0.1</version>
     <vendor email="support@tryouraitools.com" url="https://tryouraitools.com/tools/ca-admt-gpc-notice-grader/?utm_source=jetbrains&amp;utm_medium=marketplace&amp;utm_campaign=exp018_admt_privacy_jb">Flying Hippo Tech</vendor>
 
     <description><![CDATA[
@@ -17,24 +17,25 @@
 
         <h3>Optional Live Sec-GPC Verification &amp; Legal Ops Kit (Creem)</h3>
         <ul>
-            <li><b>Free Sandbox</b>: 3 free daily live <code>Sec-GPC</code> URL checks (<code>einvoice-api.tryouraitools.com/v1/validate/sec-gpc</code>).</li>
+            <li><b>Free Sandbox</b>: 2 free calls/day per IP live <code>Sec-GPC</code> URL checks (<code>einvoice-api.tryouraitools.com/v1/validate/sec-gpc</code>).</li>
             <li><b>30-Day Starter Pass ($9 one-time for 30 days, no auto-renew)</b>: 1,000 live <code>Sec-GPC</code> checks + SARIF 2.1.0 &amp; Markdown legal ops audit export.</li>
             <li><b>CCPA ADMT Notice Kit</b>: ready-to-publish 2027 CA Pre-Use Notice, Opt-Out Modal &amp; Risk Assessment Workbook.</li>
-            <li><b>Pro CI ($49/mo)</b> &amp; <b>2027 Starter Pack ($9)</b>: automated CI gating and templates.</li>
+            <li><b>90-Day Team Pass ($49 one-time, zero auto-renew)</b>: up to 5 devs, 15,000 live checks shared across 5 gateways (<a href="https://einvoice-api.tryouraitools.com/claim">claim / mcp.json</a>) + <b>2027 Starter Pack ($9)</b>.</li>
         </ul>
 
         <p><a href="https://www.creem.io/product/prod_2yrRHr0OZdowtBmDmryynL">Get $9 Starter Pass (30d)</a> |
            <a href="https://www.creem.io/product/prod_2aFwfluO92dDHwNnLTdLkC">ADMT Legal Ops Kit</a> |
-           <a href="https://www.creem.io/product/prod_7O6FEwgIIW0GwdAYcWuif2">Pro CI ($49/mo)</a> |
+           <a href="https://www.creem.io/product/prod_1CENIyBiLdpYRZkObnGTce">90d Team Pass ($49, 5 devs)</a> |
            <a href="https://www.creem.io/product/prod_4PLpRylHKkJvatLkeJQiUX">Starter Pack ($9)</a></p>
         <p><a href="https://tryouraitools.com/privacy">Privacy Policy</a></p>
     ]]></description>
 
     <change-notes><![CDATA[
         <ul>
+            <li><b>v1.0.1</b>: Aligned live sandbox allowance to 2 free calls/day per IP and pricing to $9 one-time 30d Solo Pass + $49 one-time 90d Team Pass (up to 5 devs, 15,000 calls, zero auto-renew) with /claim mcp.json link.</li>
             <li>Initial JetBrains Marketplace release matching Open VSX v1.0.1 ruleset ahead of Jan 1, 2027 California CCPA ADMT enforcement.</li>
             <li>Combined CCPA ADMT 2027, Sec-GPC, and iOS PrivacyInfo.xcprivacy static compliance auditing with starter generators and SARIF 2.1.0 export.</li>
-            <li>Optional live URL Sec-GPC check (3 free/day) with <code>ch_...</code> activation and <code>PasswordSafe</code> key storage.</li>
+            <li>Optional live URL Sec-GPC check (2 free calls/day per IP) with <code>ch_...</code> activation and <code>PasswordSafe</code> key storage.</li>
         </ul>
     ]]></change-notes>
 
@@ -59,7 +60,7 @@
                     description="Audit CCPA ADMT 2027, Sec-GPC, gpc.json, and PrivacyInfo.xcprivacy locally"/>
             <action id="com.tryouraitools.admtprivacy.VerifyLiveGpc"
                     class="com.tryouraitools.admtprivacy.CheckLiveGpcAction"
-                    text="Verify Live URL Sec-GPC &amp; gpc.json (3 Free/Day)"
+                    text="Verify Live URL Sec-GPC &amp; gpc.json (2 Free/Day)"
                     description="Opt-in live check against einvoice-api.tryouraitools.com/v1/validate/sec-gpc"/>
             <action id="com.tryouraitools.admtprivacy.GenGpc"
                     class="com.tryouraitools.admtprivacy.GenerateGpcAction"

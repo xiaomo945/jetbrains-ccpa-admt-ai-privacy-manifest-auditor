@@ -6,5 +6,5 @@ Protect web and mobile codebases ahead of **January 1, 2027 California CCPA ADMT
 - Interactive CA ADMT & GPC Notice Grader: https://tryouraitools.com/tools/ca-admt-gpc-notice-grader/?utm_source=jetbrains&utm_medium=github&utm_campaign=exp018_admt_privacy_jb
 - 30-Day Starter Pass ($9, no auto-renew): https://www.creem.io/product/prod_2yrRHr0OZdowtBmDmryynL
 - CCPA ADMT Legal Ops Kit: https://www.creem.io/product/prod_2aFwfluO92dDHwNnLTdLkC
-- Pro CI ($49/mo): https://www.creem.io/product/prod_7O6FEwgIIW0GwdAYcWuif2
+- 90-Day Team Pass ($49 one-time, 5 devs, 15,000 calls, zero auto-renew): https://www.creem.io/product/prod_1CENIyBiLdpYRZkObnGTce
 - 2027 Compliance Starter Pack ($9): https://www.creem.io/product/prod_4PLpRylHKkJvatLkeJQiUX
